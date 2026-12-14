@@ -17,7 +17,7 @@ WEIGHTS_DEFAULT <- list(
 #' @param lower Optional minimum bound for range of expected values for the data (default is -Inf).
 #' @param upper Optional maximum bound for range of expected values for the data (default is Inf).
 #' @param min_score Optional minimum score requirement to flag values with (default is 4).
-#' @param known_codes Numeric vector of known missing codes (default is c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)).
+#' @param known_codes Numeric vector of known missing codes (default is `c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)``).
 #' @param scoring_thresholds Optional list of three numeric values for thresholds categorizing low, moderate, and high evidence cases.
 #' Default weights are: `list(low = 1, moderate = 4, high = 7)`
 #' @param scoring_weights Optional list of numeric weights matched to prespecified scoring metrics, which are used in 
