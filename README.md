@@ -1,7 +1,7 @@
 
 # sentineldetect
 
-Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them as a list of options to the end user.
+Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them in a ranked list to the end user along with reasoning for flagging them.
 
 ## Overview & Rationale
 Although common missingness encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness, these can ultimately take on any form (i.e. "-777", "300", etc.).
@@ -62,7 +62,7 @@ library(sentinelcheck)
 ## Example
 
 ```r
-set.seed(123)
+set.seed(42)
 
 age <- sample(18:80, 100, replace = TRUE)
 
@@ -70,6 +70,7 @@ age[1:4] <- 999
 age[5:7] <- -1
 age[8:9] <- 777
 age[10] <- NA_real_
+age[25] <- 17
 
 result <- detect_missing(
   age,
@@ -82,13 +83,36 @@ result
 plot_missing(result)
 ```
 
+Console output:
+```
+  value frequency known_code outside_range mad_distance suspicious_pattern iqr_outlier large_gap repeated_extreme mad_extreme common_central
+1   999         4       TRUE          TRUE    42.762714               TRUE        TRUE      TRUE             TRUE        TRUE          FALSE
+2    -1         3       TRUE          TRUE     2.203336              FALSE       FALSE      TRUE             TRUE       FALSE          FALSE
+3   777         2      FALSE          TRUE    32.780251               TRUE        TRUE      TRUE             TRUE        TRUE          FALSE
+4    17         1      FALSE          TRUE     1.393948              FALSE       FALSE     FALSE            FALSE       FALSE          FALSE
+  score classification
+1    16           High
+2    12           High
+3    12           High
+4     4       Moderate
+                                                                                                                                reasons
+1 Known missing code; Suspicious numeric pattern; Outside valid range; Extreme MAD distance; Large adjacent gap; Repeated extreme value
+2                                                   Known missing code; Outside valid range; Large adjacent gap; Repeated extreme value
+3                     Suspicious numeric pattern; Outside valid range; Extreme MAD distance; Large adjacent gap; Repeated extreme value
+4                                                                                                                   Outside valid range
+```
+
+Generated bar plot:
+
 ![Detection results](img/example_plot.png)
 
-Detection without known codes or predefined ranges:
+The `detect_missing` function also works without passing in any parameters, other than the vector of numerical values itself:
 
 ```r
 detect_missing(age)
 ```
+
+Refer to the man page documentation for more detailed examples.
 
 ## Limitations
 
@@ -101,3 +125,7 @@ Also note that skewed distributions, legitimate outliers and overlapping values 
 - Alex Chen ([profile](https://github.com/alexchen2))
 - Mohammad Sadegh Nikkar ([profile](https://github.com/nikkar1985))
 
+## References
+
+1. [https://crispinagar.github.io/blogs/mad-anomaly-detection.html](https://crispinagar.github.io/blogs/mad-anomaly-detection.html)
+2. [https://wis.kuleuven.be/stat/robust/papers/publications-1993/rousseeuwcroux-alternativestomedianad-jasa-1993.pdf](https://wis.kuleuven.be/stat/robust/papers/publications-1993/rousseeuwcroux-alternativestomedianad-jasa-1993.pdf) 
