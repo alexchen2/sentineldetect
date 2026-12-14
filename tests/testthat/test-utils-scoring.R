@@ -75,3 +75,64 @@ test_that("Candidates are sorted by descending score", {
 
   expect_true(all(diff(result$score) <= 0))
 })
+
+test_that("Default scoring thresholds classify candidates correctly", {
+  x <- c(1:20, 999, 999)
+
+  result <- score_candidates(x)
+
+  candidate <- result[result$value == 999, ]
+
+  expect_equal(candidate$score, 12)
+  expect_equal(candidate$classification, "High")
+})
+
+test_that("Custom scoring thresholds change classifications", {
+  x <- c(1:20, 999, 999)
+  custom_thresholds <- list(
+    low = 1,
+    moderate = 10,
+    high = 15
+  )
+  result <- score_candidates(
+    x,
+    scoring_thresholds = custom_thresholds
+  )
+  candidate <- result[result$value == 999, ]
+
+  expect_equal(candidate$score, 12)
+  expect_equal(candidate$classification, "Moderate")
+})
+
+test_that("Custom scoring thresholds do not affect candidate scores", {
+  x <- c(1:20, 999, 999)
+  default <- score_candidates(x)
+  custom <- score_candidates(
+    x,
+    scoring_thresholds = list(
+      low = 5,
+      moderate = 10,
+      high = 15
+    )
+  )
+
+  expect_equal(default$value, custom$value)
+  expect_equal(default$score, custom$score)
+  expect_false(identical(default$classification, custom$classification))
+})
+
+test_that("Classification thresholds are inclusive", {
+  x <- c(1:20, 999, 999)
+  result <- score_candidates(
+    x,
+    scoring_thresholds = list(
+      low = 1,
+      moderate = 8,
+      high = 12
+    )
+  )
+  candidate <- result[result$value == 999, ]
+
+  expect_equal(candidate$score, 12)
+  expect_equal(candidate$classification, "High")
+})

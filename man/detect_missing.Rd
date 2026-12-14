@@ -9,6 +9,7 @@ detect_missing(
   lower = -Inf,
   upper = Inf,
   min_score = 4,
+  scoring_thresholds = list(low = 1, moderate = 4, high = 7),
   known_codes = KNOWN_CODES_DEFAULT,
   scoring_weights = WEIGHTS_DEFAULT
 )
@@ -21,6 +22,9 @@ detect_missing(
 \item{upper}{Optional maximum bound for range of expected values for the data (default is Inf).}
 
 \item{min_score}{Optional minimum score requirement to flag values with (default is 4).}
+
+\item{scoring_thresholds}{Optional list of three numeric values for thresholds categorizing low, moderate, and high evidence cases.
+Default weights are: \code{list(low = 1, moderate = 4, high = 7)}}
 
 \item{known_codes}{Numeric vector of known missing codes (default is c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)).}
 
@@ -79,5 +83,17 @@ custom_weights <- list(
 detect_missing(                             #> only detects 727, instead of -1 as well
   x, 
   scoring_weights = custom_weights
+)
+
+## Provide custom thresholds for categorizing potential sentinel values by evidence score.
+## This can be helpful if you want to adjust the sensitivity of each classification level (low, moderate, high).
+custom_thresholds <- list(
+  low = 1,
+  moderate = 5,
+  high = 10
+)
+detect_missing(                             #> classifies 727 (score 8) as moderate (8 >= 5), instead of high (8 < 10)
+  x, 
+  scoring_thresholds = custom_thresholds
 )
 }

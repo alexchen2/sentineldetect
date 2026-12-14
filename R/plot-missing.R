@@ -19,7 +19,15 @@
 #' plot_missing(result)
 #' @importFrom rlang .data
 plot_missing <- function(result) {
-  if (nrow(result) == 0) stop("No suspicious values to plot.")
+  stopifnot(
+    "No suspicious values to plot." = nrow(result) > 0,
+    "Incorrect dataframe input format. Ensure that you are passing output from detect_missing()." = all(c(
+      "value", "frequency", "known_code", 
+      "outside_range", "mad_distance", "suspicious_pattern", 
+      "iqr_outlier", "large_gap", "repeated_extreme", 
+      "common_central", "score", "classification", "reasons"
+    ) %in% names(result))
+  )
 
   result$label <- factor(as.character(result$value),
     levels = as.character(result$value[order(result$score)]))

@@ -62,7 +62,6 @@ test_that("Invalid inputs produce errors", {
   expect_error(detect_missing(1:20, min_score = -1))
 })
 
-# Double check this, tests are not passing
 test_that("Known sentinel codes are optional and customizable", {
 
   x <- 1:30
@@ -82,4 +81,88 @@ test_that("Higher thresholds return a subset of lower-threshold results", {
   high <- detect_missing(x, min_score = 6)
 
   expect_true(all(high$value %in% low$value))
+})
+
+test_that("Custom scoring thresholds are passed to scoring function", {
+  x <- c(1:20, 999, 999)
+
+  result <- detect_missing(
+    x,
+    scoring_thresholds = list(
+      low = 1,
+      moderate = 10,
+      high = 15
+    )
+  )
+
+  candidate <- result[result$value == 999, ]
+
+  expect_equal(candidate$score, 12)
+  expect_equal(candidate$classification, "Moderate")
+})
+
+
+test_that("Custom thresholds do not change which candidates are flagged", {
+  x <- c(1:20, 999, 999)
+
+  default <- detect_missing(x)
+
+  custom <- detect_missing(
+    x,
+    scoring_thresholds = list(
+      low = 5,
+      moderate = 10,
+      high = 15
+    )
+  )
+
+  expect_equal(default$value, custom$value)
+  expect_equal(default$score, custom$score)
+})
+
+
+test_that("Invalid scoring threshold configurations produce errors", {
+  x <- 1:20
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = c(1, 4, 7)
+    )
+  )
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = list(low = 1, moderate = 7, high = 4)
+    )
+  )
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = list(low = 1, moderate = 4)
+    )
+  )
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = list(low = 1, moderate = 4, high = "7")
+    )
+  )
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = list(low = 1, moderate = 4, high = Inf)
+    )
+  )
+
+  expect_error(
+    detect_missing(
+      x,
+      scoring_thresholds = list(low = c(1, 2), moderate = 4, high = 7)
+    )
+  )
 })

@@ -18,6 +18,8 @@ WEIGHTS_DEFAULT <- list(
 #' @param upper Optional maximum bound for range of expected values for the data (default is Inf).
 #' @param min_score Optional minimum score requirement to flag values with (default is 4).
 #' @param known_codes Numeric vector of known missing codes (default is c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)).
+#' @param scoring_thresholds Optional list of three numeric values for thresholds categorizing low, moderate, and high evidence cases.
+#' Default weights are: `list(low = 1, moderate = 4, high = 7)`
 #' @param scoring_weights Optional list of numeric weights matched to prespecified scoring metrics, which are used in 
 #' judging the likelihood of a value being a sentinel value. Default weights are:
 #' `list(known_code = 4, suspicious_pattern = 2, outside_range = 4, mad_extreme = 2, large_gap = 2, repeated_extreme = 2, common_central = -2)`.
@@ -66,11 +68,28 @@ WEIGHTS_DEFAULT <- list(
 #'   x, 
 #'   scoring_weights = custom_weights
 #' )
+#' 
+#' ## Provide custom thresholds for categorizing potential sentinel values by evidence score.
+#' ## This can be helpful if you want to adjust the sensitivity of each classification level (low, moderate, high).
+#' custom_thresholds <- list(
+#'   low = 1,
+#'   moderate = 5,
+#'   high = 10
+#' )
+#' detect_missing(                             #> classifies 727 (score 8) as moderate (8 >= 5), instead of high (8 < 10)
+#'   x, 
+#'   scoring_thresholds = custom_thresholds
+#' )
 detect_missing <- function(
   x, 
   lower = -Inf, 
   upper = Inf, 
   min_score = 4, 
+  scoring_thresholds = list(
+    low = 1,
+    moderate = 4,
+    high = 7
+  ),
   known_codes = KNOWN_CODES_DEFAULT, 
   scoring_weights = WEIGHTS_DEFAULT
 ) {
@@ -101,6 +120,23 @@ detect_missing <- function(
   )
 
   stopifnot(
+    "'scoring_thresholds' must be a list." = is.list(scoring_thresholds),
+    "Invalid arguments passed to 'scoring_thresholds'." = all(c(
+      "low", "moderate", "high"
+    ) %in% names(scoring_thresholds)),
+    "Each custom scoring threshold must be a singular numeric value." = length(scoring_thresholds$low) == 1 & length(scoring_thresholds$moderate) == 1 & length(scoring_thresholds$high) == 1,
+    "Custom scoring thresholds must be numeric values." = "numeric" %in% sapply(
+      scoring_thresholds, class
+    ) & length(unique(sapply(scoring_thresholds, class))) == 1,
+    "Custom scoring thresholds must be formatted such that low < moderate < high." = (
+      scoring_thresholds$low < scoring_thresholds$moderate &
+        scoring_thresholds$moderate < scoring_thresholds$high &
+        -Inf < scoring_thresholds$low &
+        scoring_thresholds$high < Inf
+    )
+  )
+
+  stopifnot(
     "'known_codes' must be a vector of numeric values." = is.numeric(known_codes) & is.null(dim(known_codes)), 
     "'known_codes' must not contain any complex numbers." = !is.complex(known_codes),
     "'known_codes' must contain finite values." = all(is.finite(known_codes))
@@ -110,7 +146,7 @@ detect_missing <- function(
     "'x' must contain finite numerical observations."
   )
 
-  result <- score_candidates(x, lower, upper, known_codes, scoring_weights)
+  result <- score_candidates(x, lower, upper, scoring_thresholds, known_codes, scoring_weights)
 
   labels <- c(
     known_code = "Known missing code",

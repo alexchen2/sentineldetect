@@ -14,11 +14,11 @@ WEIGHTS_DEFAULT <- list(
   common_central = -2
 )
 
-# Given 
 score_candidates <- function(
   x, 
   lower = -Inf, 
   upper = Inf, 
+  scoring_thresholds = list(low = 1, moderate = 4, high = 7),
   known_codes = KNOWN_CODES_DEFAULT,
   scoring_weights = WEIGHTS_DEFAULT
 ) {
@@ -43,9 +43,9 @@ score_candidates <- function(
                   scoring_weights[[6]] * result$repeated_extreme +
                   scoring_weights[[7]] * result$common_central
   
-  result$classification <- ifelse(result$score >= 7, "High",
-    ifelse(result$score >= 4, "Moderate",
-    ifelse(result$score >= 1, "Low", "No evidence")))
+  result$classification <- ifelse(result$score >= scoring_thresholds$high, "High",
+    ifelse(result$score >= scoring_thresholds$moderate, "Moderate",
+    ifelse(result$score >= scoring_thresholds$low, "Low", "No evidence")))
   
   result[order(-result$score), ]
 }

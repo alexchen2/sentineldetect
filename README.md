@@ -48,7 +48,7 @@ list(
 )
 ```
 
-Also note that the default reporting threshold is `4` (for moderate to high  suspicious scores); this can be changed by the end user through optional parameters passed through `detect_missing`. Thresholds for each category are low/no evidence (score $\geq 1$), moderate (score $\geq 4$), and high (score $\geq 7$), given score $\in [0, \inf)$.
+Also note that the default reporting threshold is `4` (for moderate to high suspicious scores); this can be changed by the end user through the optional parameter `min_score` passed through `detect_missing`. Thresholds for each category are low/no evidence (score $\geq 1$), moderate (score $\geq 4$), and high (score $\geq 7$), given score $\in [0, \inf)$; this can also be modified by passing a list through the optional parameter `scoring_thresholds` for custom thresholds. Format this list like `list(low=1, moderate=4, high=7)`.
 
 ## Installation
 
