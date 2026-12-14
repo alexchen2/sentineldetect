@@ -1,0 +1,11 @@
+Package: sentineldetect
+Title: Detect Non-NA Encoded Missing Values
+Version: 1.0.0.0000
+Authors@R: 
+    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
+Description: Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then displays them as a ranked list of options to the end user. It uses an internal scoring system weighing multiple metrics of the data distribution, categorizing values by score in order of weak to high evidence. Candidates over a certain score threshold are summarized to the user through console output or a bar plot, along with reasoning.
+License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
+    license
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
