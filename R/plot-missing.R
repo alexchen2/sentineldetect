@@ -1,13 +1,21 @@
 #' Visualize Potential Hidden Missing Values
 #'
-#' Creates a bar chart of suspicious values and their evidence scores.
+#' Given output from 'detect_missing()', creates a bar chart plotting suspected values 
+#' representing missing data, and their corresponding evidence scores (from 0 to infinity).
+#' By default, only observations with scores above four are plotted; this can be adjusted
+#' through 'detect_missing()' by passing a custom numerical param 'min_score' different from 4.
+#' 
+#' Low-evidence values (1 <= score < 4) are shown as blue bars, moderate-evidence values (4 <= score < 7)
+#' are displayed as orange, and high-evidence values (score >= 7) are shown in red. A vertical cutoff
+#' line is displayed at x = 7 to distinguish high-evidence observations from the rest.
 #'
-#' @param result A data frame returned by detect_missing.
+#' @param result Data frame output returned from detect_missing().
 #' @return A ggplot object.
 #' @export
 #' @examples
-#' x <- c(18:80, 999, 999, 777, -1)
-#' result <- detect_missing(x, lower = 18, upper = 80)
+#' # Given sample data x
+#' x <- c(18:80, 999, 999, 777, -1, -1)
+#' result <- detect_missing(x)
 #' plot_missing(result)
 #' @importFrom rlang .data
 plot_missing <- function(result) {
@@ -30,7 +38,7 @@ plot_missing <- function(result) {
       "No evidence" = "grey70")) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.15))) +
     ggplot2::labs(title = "Hidden Missing Value Detection",
-      x = "Suspicious Value", y = "Suspicion Score",
+      x = "Flagged Observations", y = "Scores",
       fill = "Evidence Level") +
     ggplot2::theme_minimal(base_size = 14)
 }

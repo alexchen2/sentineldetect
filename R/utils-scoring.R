@@ -1,5 +1,11 @@
+# utils-scoring.R: 
+#    helper functions + constants for calculating score of all unique values
+#    in numeric vectors for strength of evidence towards being missing value encodings.
+
+# Hardcoded default metric weighting, for determining each unique values score.
+# Users can pass a similarly formatted list for custom parameters (in detect_missing).
 WEIGHTS_DEFAULT <- list(
-  known_code = 3,
+  known_code = 4,
   suspicious_pattern = 2,
   outside_range = 4,
   mad_extreme = 2,
@@ -8,6 +14,7 @@ WEIGHTS_DEFAULT <- list(
   common_central = -2
 )
 
+# Given 
 score_candidates <- function(
   x, 
   lower = -Inf, 
@@ -39,5 +46,6 @@ score_candidates <- function(
   result$classification <- ifelse(result$score >= 7, "High",
     ifelse(result$score >= 4, "Moderate",
     ifelse(result$score >= 1, "Low", "No evidence")))
+  
   result[order(-result$score), ]
 }

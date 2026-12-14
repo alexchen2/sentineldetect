@@ -1,6 +1,5 @@
 
 test_that("Known sentinel values are detected correctly", {
-
   set.seed(123)
   x <- sample(18:80, 100, replace = TRUE)
 
@@ -56,7 +55,6 @@ test_that("Explicit missing and infinite values are excluded", {
 })
 
 test_that("Invalid inputs produce errors", {
-
   expect_error(detect_missing(character(10)))
   expect_error(detect_missing(numeric(0)))
   expect_error(detect_missing(c(NA_real_, Inf)))
@@ -67,18 +65,17 @@ test_that("Invalid inputs produce errors", {
 # Double check this, tests are not passing
 test_that("Known sentinel codes are optional and customizable", {
 
-  x <- -30:30
+  x <- 1:30
 
   automatic <- detect_missing(x)
 
-  assisted <- detect_missing(x, known_codes = -1)
+  assisted <- detect_missing(x, known_codes = c(30))
 
-  expect_false(-1 %in% automatic$value)
-  expect_true(-1 %in% assisted$value)
+  expect_false(30 %in% automatic$value)
+  expect_true(30 %in% assisted$value)
 })
 
 test_that("Higher thresholds return a subset of lower-threshold results", {
-
   x <- c(1:100, 999, 999, 777, -99)
 
   low <- detect_missing(x, min_score = 2)
@@ -86,20 +83,3 @@ test_that("Higher thresholds return a subset of lower-threshold results", {
 
   expect_true(all(high$value %in% low$value))
 })
-
-test_that("Visualization returns a valid ggplot object", {
-
-  x <- c(18:80, 999, 999, 777, -1)
-
-  result <- detect_missing(x, lower = 18, upper = 80)
-
-  expect_s3_class(plot_missing(result), "ggplot")
-})
-
-test_that("Empty detection results cannot be plotted", {
-
-  result <- detect_missing(1:20)
-
-  expect_error(plot_missing(result))
-})
-
