@@ -56,7 +56,7 @@ Clone the repository and run the following from the project directory:
 
 ```r
 devtools::install()
-library(sentinelcheck)
+library(sentineldetect)
 ```
 
 ## Example
