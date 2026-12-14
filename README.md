@@ -1,12 +1,10 @@
 
 # sentineldetect
 
-CHL5233H Final Project - University of Toronto
-
+Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them as a list of options to the end user.
 
 ## Overview & Rationale
-
-Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them as a list of options to the end user. Although common missingness encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness, these can ultimately take on any form (i.e. "-777", "300", etc.).
+Although common missingness encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness, these can ultimately take on any form (i.e. "-777", "300", etc.).
 
 Instead of only checking for possible missingness values against a hardcoded list of common options, `sentineldetect` identifies suspicious values likely to be sentinel values, through an internal scoring metric weighing multiple characteristics of the data. Values are categorized by score in order of weak to moderate to high evidence, and candidates over a certain score threshold are summarized to the user along with reasoning. The score threshold and weight of each scoring metric can be customized by the end user.
 
@@ -84,7 +82,7 @@ result
 plot_missing(result)
 ```
 
-![Detection results](img/sentinel_plot.png)
+![Detection results](img/example_plot.png)
 
 Detection without known codes or predefined ranges:
 
