@@ -10,28 +10,70 @@ WEIGHTS_DEFAULT <- list(
 
 #' Detect Potential Non-NA-Encoded Missing Values
 #'
-#' Given a vector of numeric values, identifies suspicious numerical values using statistical evidence,
-#' frequency analysis, numeric patterns and optional domain knowledge.
+#' Given a vector of numeric values, this function flags observations that show evidence of being encodings for 
+#' missing values ("sentinel values"), using a combination of metrics like outlier detection and abnormal frequency in the data.
 #'
 #' @param x A numeric vector.
-#' @param lower Minimum valid value. Defaults to negative infinity.
-#' @param upper Maximum valid value. Defaults to positive infinity.
-#' @param min_score Minimum reporting score. Defaults to 4.
-#' @param known_codes Optional numeric vector of known missing codes.
+#' @param lower Optional minimum bound for range of expected values for the data (default is -Inf).
+#' @param upper Optional maximum bound for range of expected values for the data (default is Inf).
+#' @param min_score Optional minimum score requirement to flag values with (default is 4)
+#' @param known_codes Numeric vector of known missing codes (default is )
 #' @param scoring_weights Optional list of numeric weights matched to prespecified scoring metrics, which are used in 
-#' judging the likelihood of a value being used to encode missing values. Default weights are stored as:
+#' judging the likelihood of a value being a sentinel value. Default weights are:
 #' `list(known_code = 4, suspicious_pattern = 2, outside_range = 4, mad_extreme = 2, large_gap = 2, repeated_extreme = 2, common_central = -2)`.
-#' @return A data frame of suspicious values, frequencies, evidence,
-#' scores, classifications and explanatory reasons.
-#' @details Scores are heuristic evidence, not probabilities.
-#' Missing and infinite observations are excluded.
-#' Flagged values require human review and are not automatically removed.
+#' @return A data frame containing flagged values with their frequencies, each passed/failed metric,
+#' final evidence-based scores, classifications, and most relevant passed metrics.
+#' @details Note that the function only aims to flag values that show evidence towards being sentinel values. There is no
+#' guarantee that they are, however. Due to the limitations of currently implemented internal metrics, this function may be 
+#' subject to some error, depending on various aspects of the data (degree of distribution skewness, overlapping values, etc.). 
+#' It is recommended to verify flagged results in the data manually afterwards.
 #' @importFrom stats median quantile
 #' @export
-#' @examples
-#' x <- c(18:80, 999, 999, 777, -1)
-#' detect_missing(x, lower = 18, upper = 80)
-detect_missing <- function(x, lower = -Inf, upper = Inf, min_score = 4, known_codes = c(-1, -9, -99, -999, 999, 9999), scoring_weights = WEIGHTS_DEFAULT) {
+#' @examples  
+#' ## Default use case
+#' x <- c(17:81, rep(727, 10), -1, -1)
+#' detect_missing(x)                           #> detects -1, 727
+#' 
+#' ## Specify expected lower/upper bounds for the sample data
+#' detect_missing(x, lower = 18, upper = 80)   #> detects -1, 727, 17, 81
+#' 
+#' ## Provide a custom minimum score threshold for flagging values;
+#' ## this increases or decreases overall sensitivity of the scoring system.
+#' detect_missing(                             #> only detects high-evidence classified values -1, 727
+#'   x, 
+#'   lower = 18, 
+#'   upper = 80, 
+#'   min_score = 7
+#' ) 
+#' 
+#' ## Provide a custom list of known sentinel codes. This can be used to check for their 
+#' ## presence in the data:
+#' detect_missing(x, known_codes = c(-1, 20))  #> detects -1, 727, 20
+#' 
+#' ## Provide custom weighting for scoring metrics. 
+#' ## This can be useful if you want an emphasis on checking values using 
+#' ## certain metrics over others, i.e. MAD outlier detection over frequency of values
+#' custom_weights <- list(
+#'   known_code = 0,
+#'   suspicious_pattern = 2,
+#'   outside_range = 1,
+#'   mad_extreme = 5,
+#'   large_gap = 1,
+#'   repeated_extreme = 1,
+#'   common_central = -2
+#' )
+#' detect_missing(                             #> only detects 727, instead of -1 as well
+#'   x, 
+#'   scoring_weights = custom_weights
+#' )
+detect_missing <- function(
+  x, 
+  lower = -Inf, 
+  upper = Inf, 
+  min_score = 4, 
+  known_codes = c(-1, -9, -99, -999, 999, 9999), 
+  scoring_weights = WEIGHTS_DEFAULT
+) {
   # Exception handling for params: check proper data types, assumptions hold for relation 
   # between params, optional list/vector params formatted correctly
   stopifnot(
