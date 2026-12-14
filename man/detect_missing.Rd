@@ -9,7 +9,7 @@ detect_missing(
   lower = -Inf,
   upper = Inf,
   min_score = 4,
-  known_codes = c(-1, -9, -99, -999, 999, 9999),
+  known_codes = KNOWN_CODES_DEFAULT,
   scoring_weights = WEIGHTS_DEFAULT
 )
 }
