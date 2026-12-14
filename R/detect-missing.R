@@ -16,8 +16,8 @@ WEIGHTS_DEFAULT <- list(
 #' @param x A numeric vector.
 #' @param lower Optional minimum bound for range of expected values for the data (default is -Inf).
 #' @param upper Optional maximum bound for range of expected values for the data (default is Inf).
-#' @param min_score Optional minimum score requirement to flag values with (default is 4)
-#' @param known_codes Numeric vector of known missing codes (default is )
+#' @param min_score Optional minimum score requirement to flag values with (default is 4).
+#' @param known_codes Numeric vector of known missing codes (default is c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)).
 #' @param scoring_weights Optional list of numeric weights matched to prespecified scoring metrics, which are used in 
 #' judging the likelihood of a value being a sentinel value. Default weights are:
 #' `list(known_code = 4, suspicious_pattern = 2, outside_range = 4, mad_extreme = 2, large_gap = 2, repeated_extreme = 2, common_central = -2)`.

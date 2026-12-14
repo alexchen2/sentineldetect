@@ -2,7 +2,7 @@
 % Please edit documentation in R/detect-missing.R
 \name{detect_missing}
 \alias{detect_missing}
-\title{Detect Potential Non-NA-Encoded Missing Values}
+\title{Detect Potential Hidden Missing Values}
 \usage{
 detect_missing(
   x,
@@ -20,9 +20,9 @@ detect_missing(
 
 \item{upper}{Optional maximum bound for range of expected values for the data (default is Inf).}
 
-\item{min_score}{Optional minimum score requirement to flag values with (default is 4)}
+\item{min_score}{Optional minimum score requirement to flag values with (default is 4).}
 
-\item{known_codes}{Numeric vector of known missing codes (default is )}
+\item{known_codes}{Numeric vector of known missing codes (default is c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)).}
 
 \item{scoring_weights}{Optional list of numeric weights matched to prespecified scoring metrics, which are used in
 judging the likelihood of a value being a sentinel value. Default weights are:
@@ -33,9 +33,8 @@ A data frame containing flagged values with their frequencies, each passed/faile
 final evidence-based scores, classifications, and most relevant passed metrics.
 }
 \description{
-Given a vector of numeric values, flags observations that show evidence of being encodings for
-missing values ("sentinel values"), using a combination of metrics suspicious numerical values using statistical evidence,
-frequency analysis, numeric patterns and optional domain knowledge.
+Given a vector of numeric values, this function flags observations that show evidence of being encodings for
+missing values ("sentinel values"), using a combination of metrics like outlier detection and abnormal frequency in the data.
 }
 \details{
 Note that the function only aims to flag values that show evidence towards being sentinel values. There is no
