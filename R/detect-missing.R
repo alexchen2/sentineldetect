@@ -8,7 +8,7 @@ WEIGHTS_DEFAULT <- list(
   common_central = -2
 )
 
-#' Detect Potential Non-NA-Encoded Missing Values
+#' Detect Potential Hidden Missing Values
 #'
 #' Given a vector of numeric values, this function flags observations that show evidence of being encodings for 
 #' missing values ("sentinel values"), using a combination of metrics like outlier detection and abnormal frequency in the data.
