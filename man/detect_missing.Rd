@@ -26,7 +26,7 @@ detect_missing(
 \item{scoring_thresholds}{Optional list of three numeric values for thresholds categorizing low, moderate, and high evidence cases.
 Default weights are: \code{list(low = 1, moderate = 4, high = 7)}}
 
-\item{known_codes}{Numeric vector of known missing codes (default is `c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)``).}
+\item{known_codes}{Numeric vector of known missing codes (default is \code{c(-1, -9, -99, -999, 999, 9999, -2147483648, 2147483647)}).}
 
 \item{scoring_weights}{Optional list of numeric weights matched to prespecified scoring metrics, which are used in
 judging the likelihood of a value being a sentinel value. Default weights are:
