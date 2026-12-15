@@ -14,7 +14,7 @@ Two functions are included with this package: `detect_missing()` and `plot_missi
 
 The following metrics are used in flagging suspicious values in the given data:
 
-- **"Known sentinel code"**: Whether the value matches commonly-seen missingness encodings (-1, -9, -99, -999, 999, 9999).
+- **"Known sentinel code"**: Whether the value matches commonly-seen sentinel value encodings (-1, -9, -99, -999, 999, 9999).
 - **"Suspicious numeric patterns"**: Whether the value consists of digits repeated three or more times (i.e. -333, 777).
 - **"Outside valid range"**: If the user provides a custom range of numeric values they expect the data to fall under (through optional params `lower` and `upper`), any values outside these specified bounds are flagged (i.e. an value of 500 for a numeric vector storing ages from 18 to 90).
 - **"MAD distance"**: Using a distance metric based on median absolute deviation (MAD), flags values unusually far from the data distribution's sample median.
