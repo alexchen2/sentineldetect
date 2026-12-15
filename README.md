@@ -120,6 +120,10 @@ The package only flags values that show a high amount of evidence of sharing cha
 
 Also note that skewed distributions, legitimate outliers and overlapping values may affect detection performance. In particular, MAD works best on symmetric distributions, and may be less effective on heavily-skewed distributions. Future updates to the package are to address this limitation by adding additional robust outlier detection metrics.
 
+## Contributors
+- Alex Chen ([GitHub profile](https://github.com/alexchen2))
+- Mohammad Sadegh Nikkar ([GitHub profile](https://github.com/nnikkar))
+
 ## References
 
 1. [https://crispinagar.github.io/blogs/mad-anomaly-detection.html](https://crispinagar.github.io/blogs/mad-anomaly-detection.html)
