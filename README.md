@@ -1,12 +1,12 @@
 
 # sentineldetect
 
-Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them in a ranked list to the end user along with reasoning for flagging them.
+Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing/de-identified values not explicitly coded as NAs ("sentinel values"), then returns them in a ranked list to the end user along with reasoning for flagging them.
 
 ## Package Overview & Rationale
-Although common missingness encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness, these can ultimately take on any form (i.e. "-777", "300", etc.).
+Although common encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness or de-identification, these can ultimately take on any form (i.e. "-777", "300", etc.).
 
-Instead of only checking for possible missingness values against a hardcoded list of common options, `sentineldetect` identifies suspicious values likely to be sentinel values, through an internal scoring metric weighing multiple characteristics of the data. Values are categorized by score in order of weak to moderate to high evidence, and candidates over a certain score threshold are summarized to the user along with reasoning. The score threshold and weight of each scoring metric can be customized by the end user.
+Instead of only checking for possible encodings against a hardcoded list of common options, `sentineldetect` identifies suspicious values likely to be sentinel values, through an internal scoring metric weighing multiple characteristics of the data. Values are categorized by score in order of weak to moderate to high evidence, and candidates over a certain score threshold are summarized to the user along with reasoning. The score threshold and weight of each scoring metric can be customized by the end user.
 
 Two functions are included with this package: `detect_missing()` and `plot_missing()`. The former takes in a numeric vector and optional custom parameters, then returns a detailed summary of flagged values and contributing metrics towards the flag. The latter takes the input of `detect_missing()` and generates a bar chart, plotting each flagged value to their respective scores.
 
