@@ -3,7 +3,7 @@
 
 Given a numeric dataset or numeric vector/column of data, this package identifies evidence of possible missing values not explicitly coded as NAs ("sentinel values"), then returns them in a ranked list to the end user along with reasoning for flagging them.
 
-## Overview & Rationale
+## Package Overview & Rationale
 Although common missingness encodings like "999", "-1", and "N/A" exist, the encoding value that is ultimately chosen for any dataset is highly dependent on the individual collecting the data. Due to a lack of strict conventions for representing missingness, these can ultimately take on any form (i.e. "-777", "300", etc.).
 
 Instead of only checking for possible missingness values against a hardcoded list of common options, `sentineldetect` identifies suspicious values likely to be sentinel values, through an internal scoring metric weighing multiple characteristics of the data. Values are categorized by score in order of weak to moderate to high evidence, and candidates over a certain score threshold are summarized to the user along with reasoning. The score threshold and weight of each scoring metric can be customized by the end user.
@@ -29,7 +29,7 @@ The table below displays the default weights that are associated with each metri
 | Known sentinel code | +4 |
 | Suspicious numeric pattern | +2 |
 | Outside valid range | +4 |
-| MAD distance > 5 | +2 |
+| MAD outlier | +2 |
 | Large adjacent gap | +2 |
 | Repeated extreme value | +2 |
 | Common central value | -2 |
